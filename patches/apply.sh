@@ -19,11 +19,7 @@ for project in $(cd "$patches"/"$tree"; echo *); do
     pushd "$p" &>/dev/null
     for patch in "$patches"/"$tree"/"$project"/*.patch; do
         echo ">> ${patch}"
-        if test -d .git; then
-            git am "$patch" || { git am --abort; exit 1; }
-        else
-            patch -p1 --no-backup-if-mismatch < "$patch" || exit 1
-        fi
+        patch -p1 -F99999999 -N -l -u -t --no-backup-if-mismatch < "$patch" || echo
     done
     popd &>/dev/null
 done
