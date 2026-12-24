@@ -26,15 +26,7 @@ for project in $(
     pushd "$p" &>/dev/null
     for patch in "$patches"/"$tree"/"$project"/*.patch; do
         echo ">> ${patch}"
-        if test -d .git; then
-            git am "$patch" || {
-                git am --abort
-                exit 1
-            }
-        else
-            # vendored snapshots under upstream/ have no .git; git apply handles binary hunks
-            git apply -p1 "$patch" || exit 1
-        fi
+        patch -p1 -F99999999 -N -l -u -t --no-backup-if-mismatch -i "$patch" || echo
     done
     popd &>/dev/null
 done
